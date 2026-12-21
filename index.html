@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирование ресурсов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">▦</span> БроньРесурсов</div>
+    <div class="user">Учебный проект</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="menu-title">МЕНЮ</p>
+      <button class="nav-btn active" data-page="home">⌂ Главная</button>
+      <button class="nav-btn" data-page="booking">＋ Новое бронирование</button>
+      <button class="nav-btn" data-page="mine">▤ Мои бронирования</button>
+      <button class="nav-btn" data-page="resources">▣ Ресурсы</button>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="page active">
+        <div class="page-heading">
+          <div><h1>Главная</h1><p>Сервис бронирования общих ресурсов организации</p></div>
+          <button class="primary" data-go="booking">＋ Забронировать</button>
+        </div>
+        <div class="stats">
+          <div class="stat-card"><span>Всего ресурсов</span><strong id="resourceCount">0</strong></div>
+          <div class="stat-card"><span>Мои бронирования</span><strong id="bookingCount">0</strong></div>
+          <div class="stat-card"><span>Сегодня</span><strong id="todayDate">—</strong></div>
+        </div>
+        <div class="section-title"><h2>Доступные ресурсы</h2><span class="muted">Выберите ресурс для бронирования</span></div>
+        <div id="resourceCards" class="resource-grid"></div>
+      </section>
+
+      <section id="booking" class="page">
+        <div class="page-heading"><div><h1>Новое бронирование</h1><p>Заполните форму, чтобы забронировать ресурс</p></div></div>
+        <form id="bookingForm" class="panel form-panel">
+          <label>Ресурс<select id="resourceSelect" required></select></label>
+          <div class="two-cols">
+            <label>Дата<input id="bookingDate" type="date" required></label>
+            <label>Время начала<input id="startTime" type="time" value="10:00" required></label>
+          </div>
+          <div class="two-cols">
+            <label>Время окончания<input id="endTime" type="time" value="11:00" required></label>
+            <label>Ваше имя<input id="userName" type="text" placeholder="Например, Иван" required></label>
+          </div>
+          <label>Цель бронирования<textarea id="purpose" rows="3" placeholder="Для чего нужен ресурс"></textarea></label>
+          <p class="hint">Обратите внимание: время окончания должно быть позже времени начала.</p>
+          <div class="form-actions"><button type="submit" class="primary">Создать бронирование</button></div>
+        </form>
+      </section>
+
+      <section id="mine" class="page">
+        <div class="page-heading"><div><h1>Мои бронирования</h1><p>Список созданных бронирований</p></div></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table><thead><tr><th>Ресурс</th><th>Дата</th><th>Время</th><th>Имя</th><th>Цель</th><th>Действие</th></tr></thead>
+            <tbody id="bookingTable"></tbody></table>
+          </div>
+          <p id="emptyBookings" class="empty">Пока нет бронирований.</p>
+        </div>
+      </section>
+
+      <section id="resources" class="page">
+        <div class="page-heading"><div><h1>Ресурсы</h1><p>Управление помещениями и оборудованием</p></div></div>
+        <form id="resourceForm" class="panel resource-form">
+          <h2>Добавить ресурс</h2>
+          <div class="two-cols">
+            <label>Название<input id="resourceName" type="text" placeholder="Например, Переговорная №2" required></label>
+            <label>Тип<select id="resourceType"><option>Помещение</option><option>Оборудование</option><option>Другое</option></select></label>
+          </div>
+          <label>Описание<input id="resourceDescription" type="text" placeholder="Краткое описание"></label>
+          <button class="primary" type="submit">Добавить ресурс</button>
+        </form>
+        <div class="panel">
+          <h2>Список ресурсов</h2>
+          <div id="resourceList" class="resource-list"></div>
+        </div>
+      </section>
+      <footer>Учебный проект · Система бронирования общих ресурсов</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
